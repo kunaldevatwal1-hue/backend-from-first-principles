@@ -33,13 +33,15 @@ Methods define the semantic intent of the client's request.
 *   PUT: Completely replaces an existing resource with the provided body.
 *   DELETE: Removes a resource.
 *   OPTIONS: Inquires about the server's capabilities (used heavily in CORS).
-
+(always use patch unless you have specfic use case for put )
 Idempotency is a crucial concept here:
 *   Idempotent Methods: Can be executed multiple times and yield the exact same result on the server state (e.g., GET, PUT, DELETE).
 *   Non-Idempotent Methods: Running them multiple times creates different results (e.g., submitting a POST request twice creates two separate resources).
 
+(OPTIONS :- it is used to fetch the capabilities of the server for cross origin request (cors))
+
 ### 6. Cross-Origin Resource Sharing (CORS)
-Browsers enforce a Same-Origin Policy, blocking web apps from making requests to different domains (origins). CORS is a security mechanism to bypass this safely.
+Browsers enforce a Same-Origin Policy, blocking web apps from making requests to different domains (origins). CORS is a security mechanism to bypass this safely.  
 *   Simple Requests: (Usually GET or POST with standard headers/content types). The browser automatically adds an Origin header. If the server allows the request, it replies with the Access-Control-Allow-Origin header containing the client's domain (or a * wildcard). If missing, the browser blocks the response.
 *   Pre-flight Requests: Triggered if a request uses a non-simple method (PUT/DELETE), requires authorization headers, or uses a application/json content type. 
     *   The browser first fires an OPTIONS request asking the server if the route supports the intended method and headers.
